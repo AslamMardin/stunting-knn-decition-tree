@@ -1,0 +1,136 @@
+========================================================================
+        PANDUAN PENGGUNAAN SISTEM KLASIFIKASI STUNTING
+========================================================================
+
+LANGKAH 1: INSTALASI
+--------------------
+1. Buka terminal/command prompt
+2. Masuk ke folder stunting_classification
+3. Install dependencies:
+   pip install -r requirements.txt
+
+LANGKAH 2: MENJALANKAN APLIKASI
+--------------------------------
+1. Di terminal, jalankan:
+   python app.py
+
+2. Tunggu hingga muncul pesan:
+   * Running on http://0.0.0.0:5000
+
+3. Buka browser dan akses:
+   http://localhost:5000
+
+LANGKAH 3: LOGIN
+----------------
+1. Masukkan kredensial:
+   Username: admin
+   Password: admin123
+
+2. Klik tombol "Login"
+
+LANGKAH 4: MENGGUNAKAN SISTEM
+------------------------------
+
+A. MELIHAT DASHBOARD
+   - Setelah login, Anda akan diarahkan ke Dashboard
+   - Dashboard menampilkan:
+     * Status model (Terlatih/Belum Terlatih)
+     * Informasi dataset
+     * Quick actions
+
+B. UPLOAD DATASET (Opsional - jika ingin menggunakan dataset sendiri)
+   1. Klik menu "Upload Dataset"
+   2. Klik "Choose File" dan pilih file CSV
+   3. Pastikan format CSV sesuai (lihat contoh di dataset_stunting.csv)
+   4. Klik "Upload dan Train Model"
+   5. Tunggu proses training selesai
+   6. Sistem akan menampilkan akurasi model
+
+C. KLASIFIKASI STUNTING
+   1. Klik menu "Klasifikasi"
+   2. Isi form dengan data anak:
+      - Nama Lengkap: Masukkan nama lengkap anak
+      - Jenis Kelamin: Pilih Laki-laki atau Perempuan
+      - Umur: Masukkan umur dalam bulan (0-60)
+      - Tinggi Badan: Masukkan tinggi dalam cm (40-120)
+      - Berat Badan: Masukkan berat dalam kg (2-30)
+   
+   3. Klik "Klasifikasi Sekarang"
+   
+   4. Sistem akan memproses dan menampilkan hasil:
+      - Status Stunting (Stunting/Tidak Stunting)
+      - Confidence score
+      - Jika stunting: Tingkat Keparahan (Ringan/Berat)
+      - Rekomendasi tindakan
+
+D. LOGOUT
+   - Klik menu "Logout" untuk keluar dari sistem
+
+========================================================================
+
+FORMAT DATASET CSV
+------------------
+Dataset harus memiliki kolom berikut (dengan header yang sama):
+
+Jenis Kelamin,Umur (Bulan),Tinggi Badan (cm),Berat Badan (kg),Status Stunting,Tingkat Keparahan
+Laki-laki,24,75.5,9.2,Tidak Stunting,
+Perempuan,18,70.2,8.5,Stunting,Ringan
+Laki-laki,12,68.0,7.8,Stunting,Berat
+
+Catatan:
+- Jenis Kelamin: "Laki-laki" atau "Perempuan"
+- Status Stunting: "Stunting" atau "Tidak Stunting"
+- Tingkat Keparahan: "Ringan" atau "Berat" (kosong jika Tidak Stunting)
+
+========================================================================
+
+CARA KERJA SISTEM
+------------------
+1. Input data anak dimasukkan ke sistem
+2. Data diproses (preprocessing):
+   - Jenis kelamin di-encode (Laki-laki=0, Perempuan=1)
+   - Data dinormalisasi menggunakan StandardScaler
+3. Model KNN memprediksi Status Stunting
+4. Jika hasil = "Stunting", maka:
+   - Model Decision Tree memprediksi Tingkat Keparahan
+5. Hasil ditampilkan dengan rekomendasi
+
+========================================================================
+
+TROUBLESHOOTING
+---------------
+Masalah: "Model belum dilatih"
+Solusi: Upload dataset terlebih dahulu melalui menu Upload Dataset
+
+Masalah: Error saat upload
+Solusi: Pastikan format CSV sesuai dan tidak ada data yang kosong
+
+Masalah: Aplikasi tidak bisa diakses
+Solusi: 
+- Pastikan aplikasi sudah running di terminal
+- Coba akses http://127.0.0.1:5000
+- Pastikan port 5000 tidak digunakan aplikasi lain
+
+Masalah: Import error saat menjalankan
+Solusi: Install ulang dependencies dengan pip install -r requirements.txt
+
+========================================================================
+
+FITUR SISTEM
+------------
+✓ Login dengan session untuk keamanan
+✓ Dashboard informatif
+✓ Upload dataset dengan validasi
+✓ Auto-training setelah upload
+✓ Klasifikasi real-time
+✓ Dual model (KNN + Decision Tree)
+✓ Hasil dengan confidence score
+✓ Rekomendasi berdasarkan hasil
+
+========================================================================
+
+UNTUK INFORMASI LEBIH LANJUT
+-----------------------------
+Baca file README.md untuk dokumentasi lengkap
+
+========================================================================

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Histori Klasifikasi{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <div class="card-header">
+        <h5><i class="bi bi-clock-history"></i> Histori Klasifikasi</h5>
+    </div>
+
+    <div class="card-body">
+
+        {% if history %}
+        <div class="dataset-table-wrapper">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>User</th>
+                        <th>Nama Anak</th>
+                        <th>JK</th>
+                        <th>Umur</th>
+                        <th>Tinggi</th>
+                        <th>Berat</th>
+                        <th>Hasil</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in history %}
+                    <tr>
+                        <td>{{ item.waktu }}</td>
+                        <td>{{ item.user }}</td>
+                        <td>{{ item.nama }}</td>
+                        <td>{{ item.jenis_kelamin }}</td>
+                        <td>{{ item.umur }}</td>
+                        <td>{{ item.tinggi }}</td>
+                        <td>{{ item.berat }}</td>
+                       <td class="text-center">
+    {% if item.status_stunting == "Normal" %}
+        <span class="badge bg-success">
+            ✔ Normal
+        </span>
+    {% else %}
+        {% if item.tingkat_keparahan == "Stunting Berat" %}
+            <span class="badge bg-danger">
+                🚨 Stunting Berat
+            </span>
+        {% elif item.tingkat_keparahan == "Stunting Sedang" %}
+            <span class="badge bg-warning text-dark">
+                ⚠ Stunting Sedang
+            </span>
+        {% else %}
+            <span class="badge bg-secondary">
+                ⚠ Stunting Ringan
+            </span>
+        {% endif %}
+    {% endif %}
+</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="alert alert-warning text-center">
+                Belum ada histori klasifikasi.
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

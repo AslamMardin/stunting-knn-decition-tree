@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Dataset - Sistem Klasifikasi Stunting{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="bi bi-cloud-upload"></i> Upload Dataset
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Upload File CSV</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label for="file" class="form-label">Pilih File Dataset (.csv)</label>
+                        <input type="file" class="form-control" id="file" name="file" 
+                               accept=".csv" required>
+                        <div class="form-text">
+                            <i class="bi bi-info-circle"></i> 
+                            Maksimal ukuran file: 16 MB. Format: CSV
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>Perhatian!</strong> Upload dataset baru akan menimpa dataset lama 
+                        dan melakukan training ulang model secara otomatis.
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-cloud-upload"></i> Upload dan Train Model
+                    </button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Kembali
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Format Dataset</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-3">Dataset harus memiliki kolom berikut:</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle text-success"></i> Jenis Kelamin
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle text-success"></i> Umur (Bulan)
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle text-success"></i> Tinggi Badan (cm)
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle text-success"></i> Berat Badan (kg)
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle text-success"></i> Status Stunting
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle text-success"></i> Tingkat Keparahan
+                    </li>
+                </ul>
+                
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <strong>Contoh Isi Data:</strong><br>
+                        Jenis Kelamin: Laki-laki / Perempuan<br>
+                        Status Stunting: Stunting / Tidak Stunting<br>
+                        Tingkat Keparahan: Ringan / Berat
+                    </small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Proses Training</h5>
+            </div>
+            <div class="card-body">
+                <ol class="mb-0">
+                    <li>Upload file CSV</li>
+                    <li>Validasi format file</li>
+                    <li>Preprocessing data</li>
+                    <li>Training model KNN</li>
+                    <li>Training model Decision Tree</li>
+                    <li>Simpan model</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

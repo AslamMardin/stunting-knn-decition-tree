@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Sistem Klasifikasi Stunting{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Status Model -->
+    <div class="col-md-4 mb-4">
+        <div class="card border-primary">
+            <div class="card-body text-center">
+                <i class="bi bi-cpu text-primary" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Status Model</h5>
+                <h3 class="text-primary">{{ model_status }}</h3>
+                {% if model_status == 'Terlatih' %}
+                <span class="badge bg-success">
+                    <i class="bi bi-check-circle"></i> Siap Digunakan
+                </span>
+                {% else %}
+                <span class="badge bg-warning">
+                    <i class="bi bi-exclamation-triangle"></i> Perlu Training
+                </span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Total Data -->
+    <div class="col-md-4 mb-4">
+        <div class="card border-info">
+            <div class="card-body text-center">
+                <i class="bi bi-database text-info" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Total Data</h5>
+                {% if dataset_info %}
+                <h3 class="text-info">{{ dataset_info.total_data }}</h3>
+                <p class="text-muted mb-0">
+                    Stunting: {{ dataset_info.stunting }}<br>
+                    Tidak Stunting: {{ dataset_info.tidak_stunting }}
+                </p>
+                {% else %}
+                <h3 class="text-muted">-</h3>
+                <p class="text-muted mb-0">Belum ada dataset</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Metode Klasifikasi -->
+    <div class="col-md-4 mb-4">
+        <div class="card border-success">
+            <div class="card-body text-center">
+                <i class="bi bi-diagram-3 text-success" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Metode</h5>
+                <p class="mb-2">
+                    <span class="badge bg-primary">K-Nearest Neighbor</span>
+                </p>
+                <p class="mb-0">
+                    <span class="badge bg-success">Decision Tree</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Informasi Sistem -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    Informasi Sistem
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">
+                            <i class="bi bi-1-circle"></i> K-Nearest Neighbor (KNN)
+                        </h6>
+                        <p class="text-muted">
+                            Model KNN digunakan untuk mengklasifikasikan status stunting pada anak.
+                            Model ini membandingkan data input dengan k tetangga terdekat dalam dataset
+                            untuk menentukan apakah seorang anak mengalami stunting atau tidak.
+                        </p>
+                        <ul>
+                            <li>Input: Jenis Kelamin, Umur, Tinggi, Berat</li>
+                            <li>Output: <strong>Stunting</strong> atau <strong>Tidak Stunting</strong></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-success">
+                            <i class="bi bi-2-circle"></i> Decision Tree
+                        </h6>
+                        <p class="text-muted">
+                            Model Decision Tree digunakan untuk mengklasifikasikan tingkat keparahan stunting.
+                            Model ini hanya dijalankan jika hasil klasifikasi KNN menunjukkan status
+                            <strong>Stunting</strong>.
+                        </p>
+                        <ul>
+                            <li>Dijalankan: Jika status = Stunting</li>
+                            <li>Output: <strong>Ringan</strong> atau <strong>Berat</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Hasil Klasifikasi - Sistem Klasifikasi Stunting{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="bi bi-clipboard-data"></i> Hasil Klasifikasi
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <!-- Data Anak -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-person"></i> Data Anak
+                </h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <td width="200"><strong>Nama</strong></td>
+                        <td>: {{ result.nama }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Jenis Kelamin</strong></td>
+                        <td>: {{ result.jenis_kelamin }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Umur</strong></td>
+                        <td>: {{ result.umur }} Bulan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tinggi Badan</strong></td>
+                        <td>: {{ result.tinggi }} cm</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Berat Badan</strong></td>
+                        <td>: {{ result.berat }} kg</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Hasil Klasifikasi -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-graph-up"></i> Hasil Klasifikasi
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Status Stunting -->
+                <div class="text-center mb-4">
+                    <h6 class="text-muted mb-3">Status Stunting (K-Nearest Neighbor)</h6>
+                    {% if result.status_stunting == 'Stunting' %}
+                    <div class="alert alert-danger" role="alert">
+                        <i class="bi bi-exclamation-circle" style="font-size: 3rem;"></i>
+                        <h3 class="mt-2">{{ result.status_stunting }}</h3>
+                        <p class="mb-0">Confidence: {{ result.confidence }}%</p>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-success" role="alert">
+                        <i class="bi bi-check-circle" style="font-size: 3rem;"></i>
+                        <h3 class="mt-2">{{ result.status_stunting }}</h3>
+                        <p class="mb-0">Confidence: {{ result.confidence }}%</p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Tingkat Keparahan (jika Stunting) -->
+                {% if result.tingkat_keparahan %}
+                <hr>
+                <div class="text-center">
+                    <h6 class="text-muted mb-3">Tingkat Keparahan (Decision Tree)</h6>
+                    {% if result.tingkat_keparahan == 'Berat' %}
+                    <div class="alert alert-warning" role="alert">
+                        <i class="bi bi-exclamation-triangle" style="font-size: 3rem;"></i>
+                        <h3 class="mt-2">{{ result.tingkat_keparahan }}</h3>
+                        <p class="mb-0">Confidence: {{ result.keparahan_confidence }}%</p>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle" style="font-size: 3rem;"></i>
+                        <h3 class="mt-2">{{ result.tingkat_keparahan }}</h3>
+                        <p class="mb-0">Confidence: {{ result.keparahan_confidence }}%</p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Rekomendasi -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-lightbulb"></i> Rekomendasi
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if result.status_stunting == 'Stunting' %}
+                    {% if result.tingkat_keparahan == 'Berat' %}
+                    <div class="alert alert-danger">
+                        <h6><i class="bi bi-exclamation-triangle"></i> Stunting Berat</h6>
+                        <ul class="mb-0">
+                            <li>Segera konsultasikan ke dokter anak atau ahli gizi</li>
+                            <li>Lakukan pemeriksaan kesehatan menyeluruh</li>
+                            <li>Ikuti program intervensi gizi intensif</li>
+                            <li>Pantau perkembangan secara rutin</li>
+                        </ul>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-warning">
+                        <h6><i class="bi bi-info-circle"></i> Stunting Ringan</h6>
+                        <ul class="mb-0">
+                            <li>Konsultasikan dengan tenaga kesehatan</li>
+                            <li>Perbaiki pola makan dan nutrisi</li>
+                            <li>Berikan makanan bergizi seimbang</li>
+                            <li>Lakukan pemantauan pertumbuhan berkala</li>
+                        </ul>
+                    </div>
+                    {% endif %}
+                {% else %}
+                <div class="alert alert-success">
+                    <h6><i class="bi bi-check-circle"></i> Tidak Stunting</h6>
+                    <ul class="mb-0">
+                        <li>Pertahankan pola makan bergizi seimbang</li>
+                        <li>Lakukan pemeriksaan kesehatan rutin</li>
+                        <li>Jaga pola hidup sehat</li>
+                        <li>Pantau pertumbuhan dan perkembangan anak</li>
+                    </ul>
+                </div>
+                {% endif %}
+                
+                <div class="alert alert-light mt-3 mb-0">
+                    <small>
+                        <strong><i class="bi bi-info-circle"></i> Catatan:</strong>
+                        Hasil klasifikasi ini bersifat prediktif dan sebaiknya dikonsultasikan
+                        dengan tenaga kesehatan profesional untuk diagnosis yang lebih akurat.
+                    </small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="d-grid gap-2">
+            <a href="{{ url_for('classify') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-arrow-repeat"></i> Klasifikasi Lagi
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                <i class="bi bi-house"></i> Kembali ke Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Print functionality
+function printResult() {
+    window.print();
+}
+</script>
+{% endblock %}

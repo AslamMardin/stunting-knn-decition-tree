@@ -1,0 +1,243 @@
+/* Custom Styles for Stunting Classification System - Green Theme */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0fdf4; /* hijau sangat muda */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    flex: 1;
+}
+
+/* Navbar Styles */
+.navbar {
+    background-color: #22c55e !important; /* hijau utama */
+    box-shadow: 0 2px 8px rgba(34,197,94,0.25);
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: #ffffff !important;
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(34,197,94,0.08);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 30px rgba(34,197,94,0.2);
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+    font-weight: 600;
+    background-color: #22c55e !important;
+    color: #ffffff !important;
+}
+
+/* Form Styles */
+.form-control:focus,
+.form-select:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 0.25rem rgba(34,197,94,0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    color: #166534; /* hijau gelap */
+}
+
+/* Button Styles */
+.btn {
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background-color: #22c55e;
+    border: none;
+    color: #fff;
+}
+
+.btn:hover {
+    background-color: #16a34a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(34,197,94,0.3);
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+.alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.alert-warning {
+    background-color: #fef9c3;
+    color: #854d0e;
+}
+
+.alert i {
+    margin-right: 5px;
+}
+
+/* Login Page Styles */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Dashboard Stats */
+.stat-card {
+    text-align: center;
+    padding: 20px;
+}
+
+.stat-card i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #22c55e;
+}
+
+.stat-card h3 {
+    font-weight: 700;
+    margin: 10px 0;
+    color: #166534;
+}
+
+/* Footer Styles */
+footer {
+    margin-top: auto;
+    border-top: 1px solid #bbf7d0;
+    background-color: #f0fdf4;
+}
+
+/* Result Page Styles */
+.result-badge {
+    font-size: 1.5rem;
+    padding: 15px 30px;
+    border-radius: 10px;
+    background-color: #22c55e;
+    color: #fff;
+}
+
+/* Table Styles */
+.table {
+    margin-bottom: 0;
+}
+
+.table td {
+    padding: 10px 15px;
+}
+
+/* Table Header */
+.table thead th {
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    background-color: #22c55e;
+    color: #ffffff;
+}
+
+/* Table Body Alignment */
+.table tbody td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+/* Hover Effect */
+.table-hover tbody tr:hover {
+    background-color: rgba(34,197,94,0.08);
+    transition: background-color 0.2s ease;
+}
+
+/* Dataset Page */
+.dataset-info-card {
+    min-height: 100%;
+}
+
+.dataset-table-wrapper {
+    max-height: 500px;
+    overflow-y: auto;
+    border-radius: 8px;
+}
+
+/* Sticky Header */
+.dataset-table-wrapper thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+/* Dataset Summary Badge */
+.dataset-badge {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: #22c55e;
+    color: white;
+}
+
+/* Smooth Table Scroll */
+.dataset-table-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dataset-table-wrapper::-webkit-scrollbar-thumb {
+    background-color: rgba(34,197,94,0.5);
+    border-radius: 10px;
+}
+
+.dataset-table-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .btn,
+    footer {
+        display: none !important;
+    }
+    
+    .card {
+        box-shadow: none;
+        border: 1px solid #bbf7d0;
+    }
+}
