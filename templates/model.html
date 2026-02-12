@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Evaluasi Model{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-4">
+    <i class="bi bi-graph-up"></i> Evaluasi Kualitas Model
+</h3>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                Confusion Matrix
+            </div>
+            <div class="card-body text-center">
+                <img src="data:image/png;base64,{{ cm_image }}" class="img-fluid">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                Cross Validation
+            </div>
+            <div class="card-body">
+                <h4 class="text-success">{{ cv_mean }}%</h4>
+                <p>Rata-rata akurasi (5-Fold)</p>
+
+                <hr>
+
+                <h5>Best K: {{ best_k }}</h5>
+                <img src="data:image/png;base64,{{ k_graph }}" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-info text-white">
+        Classification Report
+    </div>
+    <div class="card-body">
+        {{ report_table|safe }}
+    </div>
+</div>
+
+{% endblock %}

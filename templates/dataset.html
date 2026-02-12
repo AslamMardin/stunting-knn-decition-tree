@@ -3,88 +3,88 @@
 {% block title %}Dataset - Sistem Klasifikasi Stunting{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-12">
-        <h2 class="mb-4">
-            <i class="bi bi-database"></i> Dataset Stunting
-        </h2>
-    </div>
+
+<div class="mb-4">
+    <h2>
+        <i class="bi bi-database"></i> Dataset Stunting
+    </h2>
+    <p class="text-muted">Data yang digunakan untuk proses training dan testing model</p>
 </div>
 
 <!-- Ringkasan Dataset -->
 <div class="row mb-4">
+
     <div class="col-md-4">
-        <div class="card border-info h-100">
-            <div class="card-body text-center">
-                <i class="bi bi-table text-info" style="font-size: 3rem;"></i>
-                <h5 class="card-title mt-3">Total Data</h5>
-                <h3 class="text-info">{{ total }}</h3>
-                <span class="badge bg-secondary">Dataset Aktif</span>
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="bi bi-table" style="font-size:3rem; color:#22c55e;"></i>
+                <h5 class="mt-3">Total Data</h5>
+                <h3 class="text-success">{{ total }}</h3>
+                <span class="dataset-badge">Dataset Aktif</span>
             </div>
         </div>
     </div>
 
     <div class="col-md-8">
-        <div class="card border-primary h-100">
-            <div class="card-header bg-primary text-white">
-                <h6 class="mb-0">
-                    <i class="bi bi-info-circle"></i> Informasi Dataset
-                </h6>
+        <div class="card h-100">
+            <div class="card-header">
+                Informasi Dataset
             </div>
             <div class="card-body">
                 <p class="text-muted mb-2">
-                    Dataset yang ditampilkan merupakan dataset utama yang digunakan
-                    sebagai <strong>data training</strong> dan <strong>data testing</strong>
-                    dalam proses klasifikasi stunting.
+                    Dataset ini digunakan sebagai <strong>data training</strong> dan
+                    <strong>data testing</strong> dalam proses klasifikasi stunting.
                 </p>
 
                 <ul class="mb-0">
                     <li>
-                        <strong>Data Training</strong> → Digunakan untuk melatih model 
-                        <span class="badge bg-primary">K-Nearest Neighbor</span> dan 
-                        <span class="badge bg-success">Decision Tree</span>.
+                        <strong>Data Training</strong> → Melatih model
+                        <span class="badge bg-success">K-Nearest Neighbor</span>
+                        dan
+                        <span class="badge bg-success">Decision Tree</span>
                     </li>
                     <li>
-                        <strong>Data Testing</strong> → Digunakan untuk menguji performa model 
-                        dan menghitung nilai akurasi.
+                        <strong>Data Testing</strong> → Menguji performa model
+                        dan menghitung nilai akurasi
                     </li>
                 </ul>
             </div>
         </div>
     </div>
+
 </div>
 
 <!-- Tabel Dataset -->
 <div class="row">
     <div class="col-12">
         <div class="card">
-            <div class="card-header bg-info text-white">
-                <h5 class="mb-0">
-                    <i class="bi bi-list-ul"></i> Data Dataset
-                </h5>
+            <div class="card-header">
+                Data Dataset
             </div>
             <div class="card-body">
 
                 {% if data %}
                 <div class="dataset-table-wrapper">
-    <table class="table table-bordered table-striped table-hover align-middle">
+                    <table class="table table-bordered table-hover align-middle">
 
-                        <thead class="table-dark text-center">
+                        <thead>
                             <tr>
                                 {% for col in columns %}
                                 <th>{{ col }}</th>
                                 {% endfor %}
                             </tr>
                         </thead>
+
                         <tbody>
                             {% for row in data %}
                             <tr>
                                 {% for col in columns %}
-                                <td class="text-center">{{ row[col] }}</td>
+                                <td>{{ row[col] }}</td>
                                 {% endfor %}
                             </tr>
                             {% endfor %}
                         </tbody>
+
                     </table>
                 </div>
                 {% else %}
@@ -100,12 +100,10 @@
 </div>
 
 <!-- Tombol Navigasi -->
-<div class="row mt-4">
-    <div class="col-12 text-end">
-        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
-            <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
-        </a>
-    </div>
+<div class="mt-4 text-end">
+    <a href="{{ url_for('dashboard') }}" class="btn">
+        <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
+    </a>
 </div>
 
 {% endblock %}

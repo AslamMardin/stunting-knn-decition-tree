@@ -58,14 +58,75 @@
                     </div>
                     
                     <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-primary btn-lg">
-                            <i class="bi bi-search"></i> Klasifikasi Sekarang
-                        </button>
+                        <button type="submit" class="btn btn-lg w-100" id="submitBtn">
+    <span id="btnText">
+        <i class="bi bi-search"></i> Klasifikasi Sekarang
+    </span>
+    <span id="btnLoading" class="d-none">
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        Memproses...
+    </span>
+</button>
+
                         <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
                             <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
                         </a>
                     </div>
                 </form>
+
+                <!-- LOADING OVERLAY -->
+<div id="loadingOverlay">
+    <div class="loading-box">
+        <div class="spinner-border text-success" style="width:3rem; height:3rem;"></div>
+        <h5 class="mt-3">Sedang Memproses...</h5>
+        <p class="text-muted">Mohon tunggu sebentar</p>
+    </div>
+</div>
+
+<style>
+#loadingOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+}
+
+#loadingOverlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-box {
+    text-align: center;
+    padding: 40px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    animation: fadeInScale 0.3s ease;
+}
+
+@keyframes fadeInScale {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+</style>
+
+
             </div>
         </div>
     </div>
@@ -117,13 +178,33 @@
 </div>
 {% endblock %}
 
+
+
 {% block scripts %}
 <script>
 document.getElementById('classifyForm').addEventListener('submit', function(e) {
-    // Show loading indicator
-    const submitBtn = this.querySelector('button[type="submit"]');
-    submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Memproses...';
+
+    e.preventDefault(); // Stop submit dulu
+
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnLoading = document.getElementById('btnLoading');
+    const overlay = document.getElementById('loadingOverlay');
+
+    // Disable button
     submitBtn.disabled = true;
+
+    // Ganti text tombol
+    btnText.classList.add('d-none');
+    btnLoading.classList.remove('d-none');
+
+    // Tampilkan overlay
+    overlay.classList.add('active');
+
+    // Delay 5 detik baru submit
+    setTimeout(() => {
+        this.submit();
+    }, 5000);
 });
 </script>
 {% endblock %}

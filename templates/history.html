@@ -4,16 +4,24 @@
 
 {% block content %}
 
+<div class="mb-4">
+    <h2>
+        <i class="bi bi-clock-history"></i> Histori Klasifikasi
+    </h2>
+    <p class="text-muted">Daftar hasil klasifikasi yang telah dilakukan</p>
+</div>
+
 <div class="card">
     <div class="card-header">
-        <h5><i class="bi bi-clock-history"></i> Histori Klasifikasi</h5>
+        Data Histori
     </div>
 
     <div class="card-body">
 
         {% if history %}
         <div class="dataset-table-wrapper">
-            <table class="table table-hover">
+            <table class="table table-hover align-middle text-center">
+
                 <thead>
                     <tr>
                         <th>Waktu</th>
@@ -26,6 +34,7 @@
                         <th>Hasil</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     {% for item in history %}
                     <tr>
@@ -36,36 +45,47 @@
                         <td>{{ item.umur }}</td>
                         <td>{{ item.tinggi }}</td>
                         <td>{{ item.berat }}</td>
-                       <td class="text-center">
-    {% if item.status_stunting == "Normal" %}
-        <span class="badge bg-success">
-            ✔ Normal
-        </span>
-    {% else %}
-        {% if item.tingkat_keparahan == "Stunting Berat" %}
-            <span class="badge bg-danger">
-                🚨 Stunting Berat
-            </span>
-        {% elif item.tingkat_keparahan == "Stunting Sedang" %}
-            <span class="badge bg-warning text-dark">
-                ⚠ Stunting Sedang
-            </span>
-        {% else %}
-            <span class="badge bg-secondary">
-                ⚠ Stunting Ringan
-            </span>
-        {% endif %}
-    {% endif %}
-</td>
+
+                        <td>
+                            {% if item.status_stunting == "Normal" %}
+                                <span class="badge bg-success">
+                                    <i class="bi bi-check-circle"></i> Normal
+                                </span>
+
+                            {% elif item.tingkat_keparahan == "Stunting Berat" %}
+                                <span class="badge bg-danger">
+                                    <i class="bi bi-exclamation-octagon"></i> Stunting Berat
+                                </span>
+
+                            {% elif item.tingkat_keparahan == "Stunting Sedang" %}
+                                <span class="badge bg-warning text-dark">
+                                    <i class="bi bi-exclamation-triangle"></i> Stunting Sedang
+                                </span>
+
+                            {% elif item.tingkat_keparahan == "Stunting Ringan" %}
+                                <span class="badge bg-secondary">
+                                    <i class="bi bi-info-circle"></i> Stunting Ringan
+                                </span>
+
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    Tidak Diketahui
+                                </span>
+                            {% endif %}
+                        </td>
+
                     </tr>
                     {% endfor %}
                 </tbody>
+
             </table>
         </div>
+
         {% else %}
-            <div class="alert alert-warning text-center">
-                Belum ada histori klasifikasi.
-            </div>
+        <div class="alert alert-warning text-center">
+            <i class="bi bi-exclamation-triangle"></i>
+            Belum ada histori klasifikasi.
+        </div>
         {% endif %}
 
     </div>

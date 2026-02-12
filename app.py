@@ -5,6 +5,15 @@ from model_trainer import StuntingClassifier
 import pandas as pd
 import ast
 
+from sklearn.metrics import confusion_matrix, classification_report
+from sklearn.model_selection import cross_val_score
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+import io
+import base64
+
+
 app = Flask(__name__)
 app.secret_key = 'stunting_classification_secret_key_2024'
 app.config['UPLOAD_FOLDER'] = 'data/'
@@ -253,6 +262,90 @@ def history():
         pass
 
     return render_template("history.html", history=data_history)
+
+@app.route('/model')
+def model_info():
+    if not session.get("logged_in"):
+        return redirect(url_for("login"))
+
+    dataset_path = os.path.join(app.config['UPLOAD_FOLDER'], 'dataset_stunting.csv')
+
+    if not os.path.exists(dataset_path):
+        flash("Dataset belum tersedia!", "warning")
+        return redirect(url_for("dashboard"))
+
+    df = pd.read_csv(dataset_path)
+
+    # ======== PREPARING DATA ========
+    # Encode jenis kelamin seperti saat training
+    df['Jenis Kelamin'] = df['Jenis Kelamin'].map({
+        'Laki-laki': 0,
+        'Perempuan': 1
+    })
+
+    X = df[['Jenis Kelamin', 'Umur (Bulan)', 'Tinggi Badan (cm)', 'Berat Badan (kg)']]
+
+    y = df['Status Stunting']
+
+    knn = classifier.knn_model
+
+    # ======== CONFUSION MATRIX ========
+    y_pred = knn.predict(X)
+    cm = confusion_matrix(y, y_pred)
+
+    # Convert confusion matrix to image
+    fig, ax = plt.subplots()
+    sns.heatmap(cm, annot=True, fmt='d', cmap='Greens')
+    ax.set_xlabel('Predicted')
+    ax.set_ylabel('Actual')
+
+    img = io.BytesIO()
+    plt.savefig(img, format='png')
+    img.seek(0)
+    cm_image = base64.b64encode(img.getvalue()).decode()
+    plt.close()
+
+    # ======== CLASSIFICATION REPORT ========
+    report = classification_report(y, y_pred, output_dict=True)
+    report_df = pd.DataFrame(report).transpose().round(2)
+
+    # ======== CROSS VALIDATION ========
+    cv_scores = cross_val_score(knn, X, y, cv=5)
+    cv_mean = round(cv_scores.mean() * 100, 2)
+
+    # ======== TUNING KNN ========
+    k_range = range(1, 16)
+    accuracies = []
+
+    from sklearn.neighbors import KNeighborsClassifier
+    for k in k_range:
+        model = KNeighborsClassifier(n_neighbors=k)
+        scores = cross_val_score(model, X, y, cv=5)
+        accuracies.append(scores.mean())
+
+    best_k = k_range[np.argmax(accuracies)]
+
+    # Plot accuracy vs K
+    fig2, ax2 = plt.subplots()
+    ax2.plot(k_range, accuracies)
+    ax2.set_xlabel("Nilai K")
+    ax2.set_ylabel("Akurasi")
+
+    img2 = io.BytesIO()
+    plt.savefig(img2, format='png')
+    img2.seek(0)
+    k_graph = base64.b64encode(img2.getvalue()).decode()
+    plt.close()
+
+    return render_template(
+        "model.html",
+        cm_image=cm_image,
+        report_table=report_df.to_html(classes="table table-bordered"),
+        cv_mean=cv_mean,
+        best_k=best_k,
+        k_graph=k_graph
+    )
+
 
 @app.route('/api/status')
 def api_status():
