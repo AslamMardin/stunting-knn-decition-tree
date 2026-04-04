@@ -275,7 +275,8 @@ def model_info():
         return redirect(url_for("dashboard"))
 
     df = pd.read_csv(dataset_path)
-
+ 
+    # sdasd
     # ======== PREPARING DATA ========
     # Encode jenis kelamin seperti saat training
     df['Jenis Kelamin'] = df['Jenis Kelamin'].map({
