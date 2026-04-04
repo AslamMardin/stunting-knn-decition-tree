@@ -23,8 +23,8 @@ LANGKAH 2: MENJALANKAN APLIKASI
 LANGKAH 3: LOGIN
 ----------------
 1. Masukkan kredensial:
-   Username: admin
-   Password: admin123
+   Username: fitria
+   Password: fitria123
 
 2. Klik tombol "Login"
 
