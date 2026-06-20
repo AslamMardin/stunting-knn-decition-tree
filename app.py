@@ -220,10 +220,14 @@ def classify():
                     umur_val = float(result.get('umur', 0))
                     # Ambil data normal untuk umur yang sama (toleransi 0.5 bulan)
                     df_norm = df_ref[(df_ref['Status Stunting'] == 'Normal') & (df_ref['Umur (Bulan)'].notna())]
-                    df_match = df_norm[ (df_norm['Umur (Bulan)'] - umur_val).abs() <= 0.5 ]
+                    df_match = df_norm[(df_norm['Umur (Bulan)'] - umur_val).abs() <= 0.5]
                     if df_match.empty:
-                        # jika tidak ada yang cocok persis, ambil rata-rata untuk umur itu jika tersedia
-                        df_match = df_norm[df_norm['Umur (Bulan)'] == umur_val]
+                        # jika tidak ada data normal pada umur itu, gunakan umur normal terdekat
+                        if not df_norm.empty:
+                            df_norm = df_norm.copy()
+                            df_norm['age_diff'] = (df_norm['Umur (Bulan)'] - umur_val).abs()
+                            min_diff = df_norm['age_diff'].min()
+                            df_match = df_norm[df_norm['age_diff'] == min_diff]
 
                     if not df_match.empty:
                         tinggi_mean = round(df_match['Tinggi Badan (cm)'].mean(), 2)
