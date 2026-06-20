@@ -143,10 +143,28 @@ class StuntingClassifier:
             
             # Jika stunting, prediksi tingkat keparahan dengan Decision Tree
             if status_stunting == 'Stunting' and self.dt_model is not None:
-                tingkat_keparahan = self.dt_model.predict(features)[0]
+                # Prediksi tingkat keparahan dari Decision Tree
+                tingkat_raw = self.dt_model.predict(features)[0]
                 keparahan_proba = self.dt_model.predict_proba(features)[0]
-                
-                result['tingkat_keparahan'] = tingkat_keparahan
+
+                # Normalisasi label tingkat keparahan ke kata kunci pendek
+                tingkat = None
+                try:
+                    if isinstance(tingkat_raw, str):
+                        if 'Berat' in tingkat_raw:
+                            tingkat = 'Berat'
+                        elif 'Sedang' in tingkat_raw:
+                            tingkat = 'Sedang'
+                        elif 'Ringan' in tingkat_raw:
+                            tingkat = 'Ringan'
+                        else:
+                            tingkat = tingkat_raw
+                    else:
+                        tingkat = str(tingkat_raw)
+                except Exception:
+                    tingkat = str(tingkat_raw)
+
+                result['tingkat_keparahan'] = tingkat
                 result['keparahan_confidence'] = round(max(keparahan_proba) * 100, 2)
             
             return result

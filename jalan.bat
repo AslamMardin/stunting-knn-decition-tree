@@ -1,7 +1,7 @@
 @echo off
 cd /d %~dp0
 
-call venv\Scripts\activate
+call plugin\Scripts\activate
 python app.py
 
 pause

@@ -209,7 +209,30 @@ def classify():
         )
         
         if result['status'] == 'success':
-            return render_template('result.html', result=result)
+            # Tambahkan referensi normal (rata-rata tinggi/berat) berdasarkan umur dari dataset
+            normal_ref = None
+            dataset_path = os.path.join(app.config['UPLOAD_FOLDER'], 'dataset_stunting.csv')
+            try:
+                if os.path.exists(dataset_path):
+                    df_ref = pd.read_csv(dataset_path)
+                    # Pastikan kolom umur numeric
+                    df_ref['Umur (Bulan)'] = pd.to_numeric(df_ref['Umur (Bulan)'], errors='coerce')
+                    umur_val = float(result.get('umur', 0))
+                    # Ambil data normal untuk umur yang sama (toleransi 0.5 bulan)
+                    df_norm = df_ref[(df_ref['Status Stunting'] == 'Normal') & (df_ref['Umur (Bulan)'].notna())]
+                    df_match = df_norm[ (df_norm['Umur (Bulan)'] - umur_val).abs() <= 0.5 ]
+                    if df_match.empty:
+                        # jika tidak ada yang cocok persis, ambil rata-rata untuk umur itu jika tersedia
+                        df_match = df_norm[df_norm['Umur (Bulan)'] == umur_val]
+
+                    if not df_match.empty:
+                        tinggi_mean = round(df_match['Tinggi Badan (cm)'].mean(), 2)
+                        berat_mean = round(df_match['Berat Badan (kg)'].mean(), 2)
+                        normal_ref = {'tinggi': tinggi_mean, 'berat': berat_mean}
+            except Exception:
+                normal_ref = None
+
+            return render_template('result.html', result=result, normal_ref=normal_ref)
         else:
             flash(result['message'], 'danger')
             return redirect(request.url)

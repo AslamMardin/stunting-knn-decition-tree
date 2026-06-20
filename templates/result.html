@@ -60,7 +60,7 @@
                     {% if result.status_stunting == 'Stunting' %}
                     <div class="alert alert-danger" role="alert">
                         <i class="bi bi-exclamation-circle" style="font-size: 3rem;"></i>
-                        <h3 class="mt-2">{{ result.status_stunting }}</h3>
+                        <h3 class="mt-2">Terdeteksi {{ result.status_stunting }}</h3>
                         <p class="mb-0">Confidence: {{ result.confidence }}%</p>
                     </div>
                     {% else %}
@@ -114,14 +114,34 @@
                             <li>Pantau perkembangan secara rutin</li>
                         </ul>
                     </div>
-                    {% else %}
+                    {% elif result.tingkat_keparahan == 'Sedang' %}
                     <div class="alert alert-warning">
+                        <h6><i class="bi bi-exclamation-triangle"></i> Stunting Sedang</h6>
+                        <ul class="mb-0">
+                            <li>Konsultasikan dengan tenaga kesehatan untuk asesmen lanjutan</li>
+                            <li>Perbaiki pola makan dan asupan nutrisi</li>
+                            <li>Berikan makanan bergizi seimbang dan suplemen bila perlu</li>
+                            <li>Pantau pertumbuhan setiap bulan</li>
+                        </ul>
+                    </div>
+                    {% elif result.tingkat_keparahan == 'Ringan' %}
+                    <div class="alert alert-info">
                         <h6><i class="bi bi-info-circle"></i> Stunting Ringan</h6>
                         <ul class="mb-0">
                             <li>Konsultasikan dengan tenaga kesehatan</li>
                             <li>Perbaiki pola makan dan nutrisi</li>
                             <li>Berikan makanan bergizi seimbang</li>
                             <li>Lakukan pemantauan pertumbuhan berkala</li>
+                        </ul>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-warning">
+                        <h6><i class="bi bi-info-circle"></i> Stunting</h6>
+                        <ul class="mb-0">
+                            <li>Konsultasikan dengan tenaga kesehatan</li>
+                            <li>Perbaiki pola makan dan nutrisi</li>
+                            <li>Berikan makanan bergizi seimbang</li>
+                            <li>Pantau pertumbuhan secara rutin</li>
                         </ul>
                     </div>
                     {% endif %}
@@ -136,7 +156,14 @@
                     </ul>
                 </div>
                 {% endif %}
-                
+
+                {% if normal_ref %}
+                <div class="alert alert-secondary mt-3">
+                    <strong>Nilai rata-rata (Status Normal) untuk umur {{ result.umur }} bulan:</strong>
+                    <p class="mb-0">Tinggi: {{ normal_ref.tinggi }} cm &nbsp;|&nbsp; Berat: {{ normal_ref.berat }} kg</p>
+                </div>
+                {% endif %}
+
                 <div class="alert alert-light mt-3 mb-0">
                     <small>
                         <strong><i class="bi bi-info-circle"></i> Catatan:</strong>
