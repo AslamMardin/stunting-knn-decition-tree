@@ -160,8 +160,11 @@
 
                 {% if normal_ref %}
                 <div class="alert alert-secondary mt-3">
-                    <strong>Nilai rata-rata (Status Normal) untuk umur {{ result.umur }} bulan:</strong>
+                    <strong>Nilai rata-rata (Status Normal) Balita {{ result.jenis_kelamin }} untuk umur referensi {{ normal_ref.umur }} bulan:</strong>
                     <p class="mb-0">Tinggi: {{ normal_ref.tinggi }} cm &nbsp;|&nbsp; Berat: {{ normal_ref.berat }} kg</p>
+                    {% if (normal_ref.umur - result.umur)|abs > 0.1 %}
+                    <small class="text-muted d-block mt-1">*Menggunakan umur terdekat yang tersedia di dataset sebagai referensi.</small>
+                    {% endif %}
                 </div>
                 {% endif %}
 

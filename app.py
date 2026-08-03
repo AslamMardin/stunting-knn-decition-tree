@@ -78,12 +78,28 @@ def dashboard():
     if os.path.exists(dataset_path):
         try:
             df = pd.read_csv(dataset_path)
+            df['Status Stunting'] = df['Status Stunting'].astype(str)
+            df['Tingkat Keparahan'] = df['Tingkat Keparahan'].fillna('Normal').astype(str)
+            
+            normal_count = len(df[df['Status Stunting'].isin(['Normal', 'Tidak Stunting'])])
+            ringan_count = len(df[df['Tingkat Keparahan'].str.contains('Ringan', case=False)])
+            sedang_count = len(df[df['Tingkat Keparahan'].str.contains('Sedang', case=False)])
+            berat_count = len(df[df['Tingkat Keparahan'].str.contains('Berat', case=False)])
+            
+            # Fallback if status is stunting but severity is unspecified
+            stunting_total = len(df[df['Status Stunting'] == 'Stunting'])
+            known_severity = ringan_count + sedang_count + berat_count
+            if known_severity < stunting_total:
+                ringan_count += (stunting_total - known_severity)
+            
             dataset_info = {
                 'total_data': len(df),
-                'stunting': len(df[df['Status Stunting'] == 'Stunting']),
-                'tidak_stunting': len(df[df['Status Stunting'] == 'Tidak Stunting'])
+                'normal': normal_count,
+                'ringan': ringan_count,
+                'sedang': sedang_count,
+                'berat': berat_count
             }
-        except:
+        except Exception:
             dataset_info = None
     
     return render_template('dashboard.html', 
@@ -215,14 +231,25 @@ def classify():
             try:
                 if os.path.exists(dataset_path):
                     df_ref = pd.read_csv(dataset_path)
-                    # Pastikan kolom umur numeric
+                    # Pastikan kolom umur, tinggi, berat numeric
                     df_ref['Umur (Bulan)'] = pd.to_numeric(df_ref['Umur (Bulan)'], errors='coerce')
+                    df_ref['Tinggi Badan (cm)'] = pd.to_numeric(df_ref['Tinggi Badan (cm)'], errors='coerce')
+                    df_ref['Berat Badan (kg)'] = pd.to_numeric(df_ref['Berat Badan (kg)'], errors='coerce')
+                    
                     umur_val = float(result.get('umur', 0))
-                    # Ambil data normal untuk umur yang sama (toleransi 0.5 bulan)
-                    df_norm = df_ref[(df_ref['Status Stunting'] == 'Normal') & (df_ref['Umur (Bulan)'].notna())]
+                    jk_val = result.get('jenis_kelamin')
+                    
+                    # Ambil data normal untuk jenis kelamin yang sama
+                    df_norm = df_ref[
+                        (df_ref['Status Stunting'].isin(['Normal', 'Tidak Stunting'])) & 
+                        (df_ref['Jenis Kelamin'] == jk_val) & 
+                        (df_ref['Umur (Bulan)'].notna())
+                    ]
+                    
+                    # Coba ambil data normal untuk umur yang sama (toleransi 0.5 bulan)
                     df_match = df_norm[(df_norm['Umur (Bulan)'] - umur_val).abs() <= 0.5]
                     if df_match.empty:
-                        # jika tidak ada data normal pada umur itu, gunakan umur normal terdekat
+                        # jika tidak ada data normal pada umur itu, gunakan umur normal terdekat untuk jenis kelamin tersebut
                         if not df_norm.empty:
                             df_norm = df_norm.copy()
                             df_norm['age_diff'] = (df_norm['Umur (Bulan)'] - umur_val).abs()
@@ -232,7 +259,8 @@ def classify():
                     if not df_match.empty:
                         tinggi_mean = round(df_match['Tinggi Badan (cm)'].mean(), 2)
                         berat_mean = round(df_match['Berat Badan (kg)'].mean(), 2)
-                        normal_ref = {'tinggi': tinggi_mean, 'berat': berat_mean}
+                        umur_ref = round(df_match['Umur (Bulan)'].mean(), 1)
+                        normal_ref = {'tinggi': tinggi_mean, 'berat': berat_mean, 'umur': umur_ref}
             except Exception:
                 normal_ref = None
 

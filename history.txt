@@ -1,0 +1,1 @@
+2026-06-20 19:43:45|fitria|fitria|Perempuan|20|70|11|{'status': 'success', 'nama': 'fitria', 'jenis_kelamin': 'Perempuan', 'umur': 20.0, 'tinggi': 70.0, 'berat': 11.0, 'status_stunting': 'Stunting', 'confidence': 100.0, 'tingkat_keparahan': 'Berat', 'keparahan_confidence': 100.0}

@@ -47,22 +47,22 @@
                         <td>{{ item.berat }}</td>
 
                         <td>
-                            {% if item.status_stunting == "Normal" %}
+                            {% if item.status_stunting == "Normal" or item.status_stunting == "Tidak Stunting" %}
                                 <span class="badge bg-success">
                                     <i class="bi bi-check-circle"></i> Normal
                                 </span>
 
-                            {% elif item.tingkat_keparahan == "Stunting Berat" %}
+                            {% elif item.tingkat_keparahan == "Stunting Berat" or item.tingkat_keparahan == "Berat" %}
                                 <span class="badge bg-danger">
                                     <i class="bi bi-exclamation-octagon"></i> Stunting Berat
                                 </span>
 
-                            {% elif item.tingkat_keparahan == "Stunting Sedang" %}
+                            {% elif item.tingkat_keparahan == "Stunting Sedang" or item.tingkat_keparahan == "Sedang" %}
                                 <span class="badge bg-warning text-dark">
                                     <i class="bi bi-exclamation-triangle"></i> Stunting Sedang
                                 </span>
 
-                            {% elif item.tingkat_keparahan == "Stunting Ringan" %}
+                            {% elif item.tingkat_keparahan == "Stunting Ringan" or item.tingkat_keparahan == "Ringan" %}
                                 <span class="badge bg-secondary">
                                     <i class="bi bi-info-circle"></i> Stunting Ringan
                                 </span>
